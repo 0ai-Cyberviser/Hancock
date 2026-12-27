@@ -41,3 +41,13 @@ NIST: AU-6, IR-4
   - Response time measurement
 - ✅ Integrated into `exchange_webapp_auditor` mode
 - ✅ Full LangGraph flow tested successfully on real targets (app.mona.co)
+
+## Phase 2: Structured adversarial curriculum from PeachFuzz
+
+- [x] Import the PeachFuzz Hancock chat export at `data/fuzz/hancock_fuzz_v1.jsonl`
+- [x] Preserve `metadata.weight`, `metadata.severity`, and `metadata.category`
+- [x] Add a loader/sampler that mixes pentest, CVE, and fuzz records by ratio
+- [x] Document the pipeline in `docs/fuzz-training-pipeline.md`
+- [x] Validate curriculum JSONL with `python -m hancock_fuzz_curriculum validate`
+
+Safety: fuzzing stays local-only / owned-target only. Generated payloads are for defensive parser, validation, and model robustness training. No unauthorized target execution.
